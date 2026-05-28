@@ -22,43 +22,6 @@ export default function Chat() {
     setText(event.target.value)
   }
 
-  // async function sendMessage() {
-  //   try {
-  //     const client = new InferenceClient(apiKey)
-  //     console.log(client);
-  //     console.log('aaaaaaa');
-  //     setLoading(true)
-  //     const result = await client.textGeneration({
-  //       inputs: text
-  //     })
-  //     setLoading(false)
-  //     console.log('bbbb');
-  //   }
-  //   catch (error) {
-  //     if (error instanceof InferenceClientProviderApiError) {
-  //       // Handle API errors (e.g., rate limits, authentication issues)
-  //       console.error("Provider API Error:", error.message);
-  //       console.error("HTTP Request details:", error.request);
-  //       console.error("HTTP Response details:", error.response);
-  //       if (error instanceof InferenceClientHubApiError) {
-  //         // Handle API errors (e.g., rate limits, authentication issues)
-  //         console.error("Hub API Error:", error.message);
-  //         console.error("HTTP Request details:", error.request);
-  //         console.error("HTTP Response details:", error.response);
-  //       } else if (error instanceof InferenceClientProviderOutputError) {
-  //         // Handle malformed responses from providers
-  //         console.error("Provider Output Error:", error.message);
-  //       } else if (error instanceof InferenceClientInputError) {
-  //         // Handle invalid input parameters
-  //         console.error("Input Error:", error.message);
-  //       } else {
-  //         // Handle unexpected errors
-  //         console.error("Unexpected error:", error);
-  //       }
-  //     }
-  //   }
-  // }
-
   async function sendMessage() {
     try {
       setLoading(true)
@@ -80,8 +43,7 @@ export default function Chat() {
 
       const newResponses = [...responses, response]
       setResponses(newResponses)
-      console.log("bbbb");
-      console.log(result);
+      setText("")
     } catch (error) {
       console.log("ERROR:", error);
     } finally {
@@ -95,7 +57,7 @@ export default function Chat() {
   }
 
   return (
-    <div className="">
+    <div className="flex  flex-col items-center overflow-y-auto px-4 py-6 space-y-4">
       {chat.map((chat, index) => {
         return (<div className="m-5" key={index}>
           <ReactMarkdown>{chat.content}</ReactMarkdown>
@@ -109,8 +71,8 @@ export default function Chat() {
         value={text}
         onChange={handleText}
         type="text"
-        className="flex text-center bg-gray-500 rounded-2xl w-3xl h-15" />
-      <button disabled={loading} className=" cursor-pointer float-right m-5 px-5 py-3 bg-amber-50 color text-black rounded" onClick={sendMessage}>Send</button>
+        className="flex-1 m-1 bg-zinc-800 text-white px-4 py-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 w-[60vw] min-h-5" />
+      <button disabled={loading} className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 m-1 min-w-37.5 cursor-pointer" onClick={sendMessage}>Send</button>
       {loading ? "Loading..." : ""}
     </div>
   )
